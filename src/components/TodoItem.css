@@ -1,0 +1,121 @@
+/* ─── Todo Item Card ────────────────────────────────────────── */
+.todo-item {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.todo-item:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-card);
+}
+
+/* ─── Status dot (left of checkbox) ────────────────────────── */
+.todo-item::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.todo-item.completed::before {
+  background: var(--text-4);
+}
+
+/* ─── Checkbox ──────────────────────────────────────────────── */
+.todo-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+/* ─── Title ─────────────────────────────────────────────────── */
+.todo-title {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-1);
+  cursor: pointer;
+  word-break: break-word;
+  transition: color 0.15s;
+}
+
+.todo-title:hover {
+  color: var(--blue);
+}
+
+/* Completed */
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+/* ─── Inline edit input ─────────────────────────────────────── */
+.todo-edit-input,
+.todo-item input[type="text"] {
+  flex: 1;
+  height: 32px;
+  padding: 0 12px;
+  border: 2px solid var(--blue);
+  border-radius: var(--radius-sm);
+  background: var(--blue-lt);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-1);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.12);
+}
+
+/* ─── Chevron / Delete button ───────────────────────────────── */
+.todo-item button,
+.btn-delete {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-3);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s, color 0.15s;
+}
+
+/* Show on hover */
+.todo-item:hover button,
+.todo-item:hover .btn-delete {
+  opacity: 1;
+}
+
+.todo-item button:hover,
+.btn-delete:hover {
+  background: rgba(255, 59, 48, 0.1);
+  color: var(--red);
+}

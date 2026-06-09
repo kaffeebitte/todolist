@@ -1,38 +1,278 @@
-.App {
-  text-align: center;
+/* ─── Google Font ───────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ─── Design Tokens ─────────────────────────────────────────── */
+:root {
+  /* iOS system colors */
+  --bg:          #F2F2F7;   /* iOS grouped background */
+  --surface:     #FFFFFF;
+  --surface-2:   #F9F9F9;
+
+  /* Text */
+  --text-1:      #000000;
+  --text-2:      #3C3C43;   /* iOS secondary label */
+  --text-3:      #8E8E93;   /* iOS tertiary label */
+  --text-4:      #C7C7CC;   /* placeholder */
+
+  /* Blue — iOS system blue */
+  --blue:        #007AFF;
+  --blue-dk:     #0051D4;
+  --blue-lt:     #E8F1FF;
+
+  /* Status */
+  --green:       #34C759;
+  --red:         #FF3B30;
+  --orange:      #FF9500;
+
+  /* Separator */
+  --sep:         rgba(60, 60, 67, 0.12);
+
+  /* Radius — iOS style generously rounded */
+  --radius-card: 14px;
+  --radius-sm:   10px;
+  --radius-pill: 100px;
+
+  /* Shadow — very soft, layered */
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.06), 0 0 1px rgba(0,0,0,0.04);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.10);
+
+  --font: 'Inter', -apple-system, 'SF Pro Display', sans-serif;
+  --transition: 0.2s ease;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ─── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: var(--font);
+  background: var(--bg);
   min-height: 100vh;
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── App Shell ─────────────────────────────────────────────── */
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ─── Header ────────────────────────────────────────────────── */
+.app-header {
+  padding: 52px 4px 8px;
+  margin-bottom: 8px;
+}
+
+.header-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.app-header h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--text-1);
+  line-height: 1;
+}
+
+.task-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-3);
+  letter-spacing: 0.3px;
+  padding: 5px 12px;
+  background: var(--surface);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 4px;
+}
+
+/* Progress */
+.progress-bar {
+  height: 4px;
+  background: var(--sep);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), #5AC8FA);
+  border-radius: var(--radius-pill);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Controls ──────────────────────────────────────────────── */
+.controls {
   display: flex;
   flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Add todo */
+.add-todo {
+  display: flex;
+  gap: 10px;
+}
+
+.add-todo input {
+  flex: 1;
+  height: 48px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-1);
+  outline: none;
+  transition: box-shadow var(--transition);
+}
+
+.add-todo input:focus {
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2), var(--shadow-card);
+}
+
+.add-todo input::placeholder {
+  color: var(--text-4);
+}
+
+.add-todo button {
+  height: 48px;
+  padding: 0 22px;
+  background: var(--blue);
+  color: var(--surface);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+.add-todo button:hover {
+  background: var(--blue-dk);
+  box-shadow: 0 4px 16px rgba(0, 122, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.add-todo button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Search */
+.search-bar input {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px 0 36px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: rgba(118, 118, 128, 0.12); /* iOS search field */
+  font-family: var(--font);
+  font-size: 0.9rem;
+  color: var(--text-1);
+  outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 12px center;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-3);
+}
+
+/* ─── Grid ──────────────────────────────────────────────────── */
+.todo-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .todo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .todo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 299px) {
+  .todo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Empty / Loading ───────────────────────────────────────── */
+.empty-state,
+.loading {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 0;
+  color: var(--text-3);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ─── Pagination ────────────────────────────────────────────── */
+.pagination {
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 12px;
+  margin-top: 24px;
 }
 
-.App-link {
-  color: #61dafb;
+.pagination button {
+  height: 38px;
+  padding: 0 20px;
+  background: var(--surface);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: all var(--transition);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.pagination button:hover:not(:disabled) {
+  background: var(--blue);
+  color: var(--surface);
+  box-shadow: 0 4px 16px rgba(0, 122, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.pagination button:disabled {
+  color: var(--text-4);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.pagination span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-3);
+  min-width: 64px;
+  text-align: center;
 }
